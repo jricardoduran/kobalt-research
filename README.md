@@ -220,3 +220,7 @@ The linked manuscripts are research papers and preprints; a DOI does not imply p
 > Conceptual clarity before code.
 
 The guiding ambition is to grow our understanding faster than the complexity of our systems: to discover what can be derived, what must be constituted, and what becomes possible through composition and cooperation.
+
+## Sincronización por blob y continuidad local (29 nov 2026)
+
+Consultar [Kipu Sync GitHub 1.0](mecanismos/kipu/2026-11-29_Kipu_Sincronizacion_GitHub_1.0.md) antes de diseñar sincronización o autoridad de escritura. Dos trayectorias lógicas, lectura IndexedDB primero, metadatos Git OID y size sin manifiesto propio, HTTP Range por OID, reconocimiento local y publicación canónica serializada. Transporte público y reconstrucción verificados; integración y escritura por rangos pendientes. Las sesiones GitHub directas de laboratorios anteriores se conservan como experimentos, no como arquitectura preferente de producción.
