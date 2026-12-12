@@ -68,6 +68,12 @@ Our work explores durable local histories, incremental synchronization, selectiv
 
 Browser-native JavaScript and IndexedDB, lightweight PHP services and portable data representations are among the environments used in our experimental implementations. The aim is not to make the conceptual architecture dependent on a particular language, framework or storage engine.
 
+### 7. Constitutive continuity and incremental acquisition
+
+For an admitted append-only trajectory, each new record is itself a constitutive increment. An earlier recognized cut and its continuation constitute a later cut; the relationship need not be inferred from two optimized snapshots. When the topology of a collection is itself a trajectory, the same principle applies recursively to changes in relationships and resource cuts. Current views, indices, caches and exports are derived locally where sufficient information and compatible interpreters are available. This is a conceptual construction, not a universal claim of minimum delta size or verified performance for every transport and application.
+
+[Conceptual note: constitutive continuity](https://github.com/jricardoduran/kipu-lab/blob/main/2026-12-12-continuidad-constitutiva.md) · [Capability trajectory and verification](https://github.com/jricardoduran/kipu-lab/tree/main/2026-12-11-cooperation-capabilities)
+
 ## From scientific questions to computational mechanisms
 
 The relationship between the foundational and computational research is methodological as well as practical.
