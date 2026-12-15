@@ -1,0 +1,3 @@
+# Learning Equality — bilingual cooperation proposal
+
+15 December 2026. SHA-256 4468797dd2ce2929a1427685432c326b8c9f0c542dcde134f7a3872dc62471cd, 44952 bytes. Eight alternative work packages; English default, Spanish selector; five synthetic interactive experiments, 15/15 logic assertions and script syntax verified. Kolibri develop pinned at 757462954b3d5e1fc43000e42225397f809bb624. Existing file reuse/resume, channel transactions and Morango distinguished from proposed cross-version delta, revision history and incremental validation. Prior HTML preserved. Real kernel restores and resolves both cuts; 222 → 409 bytes, exact prefix preserved. No real Kolibri integration, browser or deployment test claimed. No email sent.
