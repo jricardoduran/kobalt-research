@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kobalt Software · Cooperación</title>
+<style>
+  :root{font-family:system-ui,sans-serif;color:#17333c;color-scheme:light}
+  *{box-sizing:border-box}body{margin:0;background:#f3f8fa}
+  #estado{padding:9px 16px;background:#e3eff1;font-size:13px;min-height:35px}
+  #contenido{min-height:calc(100dvh - 35px)}
+  .inicio{max-width:720px;margin:7vh auto;padding:24px}
+  a{color:#096779}iframe{display:block;width:100%;height:calc(100dvh - 35px);border:0}
+</style>
+<script defer src="../comun/realizar.js"></script>
+</head>
+<body>
+<div id="estado" role="status">Abriendo localidad…</div>
+<main id="contenido"></main>
+<script>
+window.addEventListener('DOMContentLoaded', () => {
+  realizar({
+    repo:'jricardoduran/kobalt-research', rama:'main',
+    directorio:'cooperation', identidad:new URLSearchParams(location.search).get('org'),
+    estado:document.querySelector('#estado'), destino:document.querySelector('#contenido')
+  });
+});
+</script>
+</body></html>
