@@ -978,8 +978,15 @@ function crearMotor(options){
    return actualizando;
  }
  async function iniciar(){
-   try{await recorrer(false)}catch(e){state('Localidad no disponible · '+e.message)}
-   await revisar(true);
+   // Primera apertura sin localidad: la primera adquisición ya consulta la red.
+   // Reapertura con localidad: mostrar inmediatamente y consultar diferencias después.
+   const clave=git.base+'|'+rutaRegistro;
+   let teniaLocal=false;
+   try{
+     teniaLocal=Boolean(await Localidad.get('meta',clave));
+     await recorrer(false);
+   }catch(e){state('Localidad no disponible · '+e.message)}
+   if(teniaLocal||(!rendered&&ultimaLista===null))await revisar(true);
    const intervalo=Math.max(5*60000,Number(config.intervalo)||10*60000);
    const timer=setInterval(()=>{if(!document.hidden)revisar()},intervalo);
    window.addEventListener('online',()=>revisar(true));
