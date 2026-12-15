@@ -1,58 +1,70 @@
-# Kobalt · Realización de trayectorias 1.0 · 14 de diciembre de 2026
+# Kobalt · Realización de trayectorias 1.0
 
-## Qué se instala
+14 de diciembre de 2026 · Entrega compatible con Síntesis 1.0.0.
 
-Una sola vez en GoDaddy/cPanel (sin .htaccess ni Service Worker):
+## Estado de publicación
 
-- `servidor/comun/realizar.js` → `public_html/comun/realizar.js`
-- `servidor/cooperation/index.html` → `public_html/cooperation/index.html`
+Publicado en https://github.com/jricardoduran/kobalt-research :
+- `comun/realizar.js`: núcleo sin modificar más adaptador de adquisición/recorrido/realización.
+- `cooperation/index.html`: iniciador de 1 KB.
+- `cooperation/organizaciones.k5b`: trayectoria de identidades.
+- `cooperation/learning-equality/topologia.k5b`: trayectoria de referencias.
+- `cooperation/learning-equality/materiales/5af6...`: presentación por SHA-256.
 
-Enlace inicial (sin reglas de reescritura):
-`https://kobaltsoftware.co/cooperation/?org=learning-equality`
+## Instalación en GoDaddy/cPanel
 
-El motor usa los siete módulos reales de Síntesis 1.0.0 (incluidos en realizar.js)
-para restaurar, consultar y recorrer las trayectorias K5B. No genera el histórico
-ni sustituye sus APIs. El módulo común se puede utilizar desde otras páginas.
+Subir únicamente estos **dos archivos** del ZIP a los destinos exactos:
 
-## Fuente de lectura (hay que publicarla antes de usar el enlace)
+`servidor/comun/realizar.js` → `public_html/comun/realizar.js`
+`servidor/cooperation/index.html` → `public_html/cooperation/index.html`
 
-Subir al repositorio PÚBLICO `jricardoduran/kobalt-research`, rama `main`,
-respetando los mismos paths que en la carpeta `publicar/`:
+URL: https://kobaltsoftware.co/cooperation/?org=learning-equality
 
-- `cooperation/organizaciones.k5b`
-- `cooperation/learning-equality/topologia.k5b`
-- `cooperation/learning-equality/materiales/<SHA-256>`
+No se necesita `.htaccess`, PHP, `sw.js`, `corte.json` ni tocar
+el servidor para actualizar las trayectorias. La publicación de datos
+ya está hecha en el repositorio público; la instalación de GoDaddy,
+no está efectuada desde este entorno.
 
-No se necesitan archivos `.corte.json` ni índices de versiones adicionales.
-Solo publicar extensiones K5B por restauración y append de API real, comprobando
-prefijo y contrato; el ejemplo se ha construido con los binarios preexistentes
-v6 sin regenerarlos.
+## Funcionamiento
 
-## Qué hace realmente
+1. Abrir IndexedDB y realizar primero la última trayectoria válida conocida.
+2. Consultar sha/size del blob vigente mediante GitHub Contents API.
+3. Si OID coincide, no descargar el archivo. Si creció, solicitar
+   `Range: bytes=N-(M-1)` sobre el blob inmutable Git. Aceptar 206
+   o 200, y verificar OID Git, longitud, prefijo y corte K5B.
+4. Persistir bytes reconocidos, releer y recorrer referencias topológicas.
+5. Adquirir el HTML exacto por SHA-256, persistirlo y realizarlo
+   dentro de un iframe sandbox. Solo sustituir ese iframe si cambia
+   su material, sin recargar el documento padre.
+6. Reconsultar al recuperar conexión o visibilidad; mientras la pestaña
+   esté visible, comprobación cada diez minutos.
 
-1. Abre el estado reconocido desde IndexedDB y lo muestra sin esperar a GitHub.
-2. Observa sha/size del blob mediante la API pública de GitHub.
-3. Si cambia, intenta solicitar exclusivamente `bytes=N-`; acepta 206 y 200
-   pero reconstruye y verifica OID Git, prefijo completo y corte K5B.
-4. Persiste el material exacto y relee antes de actualizar la realización.
-5. Recorre `Organizaciones` → raíz K5B → referencia SHA-256 del HTML.
-6. Si el HTML es el mismo, no toca el iframe; tampoco recarga el documento padre.
+Las trayectorias no necesitan archivos auxiliares de versionado.
+El núcleo conservado aporta reconocimiento y consultas; el adaptador
+concreto aporta transporte, persistencia y realización HTML.
 
-## Límites declarados
+## Pruebas reproducibles
 
-- GitHub sin credenciales tiene límite de solicitudes; intervalo base 10 minutos
-  durante pestaña visible. La API podría devolver 200 completo al pedir Range.
-- Sin service worker no se garantiza una *apertura fría* sin conexión; con la página
-  ya abierta, la localidad y su contenido siguen funcionando.
-- Un SHA prueba integridad; no identifica una autoridad legítima. Se fija
-  origen y ruta del repositorio en el iniciador. El HTML se aísla en iframe sandbox.
-- El contrato K5B de tablas/dimensiones de esta realización se basa en los
-  archivos de Cooperation. Se necesita otro adaptador declarativo para un
-  catálogo diferente; el núcleo de adquisición/recorrido es reutilizable.
-- Los blobs Git observados mediante GitHub son datos públicos.
-- No incluye escritura ni autoridad y no modifica otras aplicaciones.
+Con Node 22, desde la raíz extraída del ZIP:
 
-## Pruebas
+`node pruebas/test_motor.cjs`
 
-`tests/` incluye servidor GitHub simulado y comprobaciones de navegador.
-La evidencia de prueba se adjunta por separado después de ejecutarlas.
+Se comprueban en una simulación controlada: primera adquisición K5B,
+OID sin cambios, extensión K5B válida de 173 B por HTTP 206,
+continuidad tras un fallo de red, rechazo de retroceso,
+y recepción HTTP 200 completo ante una solicitud parcial.
+Los archivos de prueba están en `pruebas/fixtures/` y nunca se publican
+como contenido vigente de Cooperation.
+
+**Límites:** no se ha superado una prueba integral en Chromium en este
+entorno (navegación bloqueada por la infraestructura). Tampoco se ha
+comprobado todavía la respuesta CORS/rangos del GitHub real en el navegador.
+Una respuesta HTTP 200 completa sigue siendo válida y verificada.
+Sin Service Worker no se promete apertura fría sin conexión, aunque
+la sesión abierta puede reutilizar la localidad. Las comprobaciones
+periódicas deben respetar los límites públicos de API de GitHub.
+
+**Extensibilidad:** el motor de adquisición es común; este iniciador
+concreto espera el perfil `Organizaciones` → `Presentacion` y un material
+HTML por SHA-256. Para otro contrato de tablas hay que definir su
+recorrido, no reescribir la sincronización.
