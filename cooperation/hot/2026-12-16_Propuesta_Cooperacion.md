@@ -1,0 +1,4 @@
+# HOT — cooperation proposal
+16 December 2026. Bilingual benefit-first presentation; six opportunities, optional technical references, no labs, no game reference. Independent prior evidence distinguished from proposed work; no integration benchmark. English default, full Spanish. Terms indicative; permanent employment and autonomous cooperation open. No email sent.
+
+Permanent question hot resolves via registry Topologia to longitudinal hot, then q:[[],0,0,0] to exact material SHA-256 600c01ba892dade42d72e2e3044e024c3e1e229c2076a95377f28265ce7ae323. Registry 814 → 1131 bytes, exact prefix, same previous question positions, historical menu preserved. HOT genesis 233 bytes; HTML 40967 bytes. 9 HTML structure/language checks (DOM simulated) and 10 real-core topology checks. Runtime unchanged. No live browser/server verification. Existing installation must support Cooperation 1.2. No new physical server HTML.
