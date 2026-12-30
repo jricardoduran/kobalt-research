@@ -15,6 +15,7 @@ Este faro orienta la manera de comunicar y desarrollar el proyecto: la web, los 
 - **Cooperación y posibilidades.** Investigar cómo compartir conocimiento y capacidades puede ampliar lo que las entidades pueden hacer, conservando sus perspectivas y autonomía. Coordinación y cooperación no garantizan por sí solas bienestar para todos los afectados.
 - **Comunicación semántica.** Considerar a quien recibe: el significado se reconstruye desde su marco y situación. Cuidar la secuencia, los ejemplos y los puentes conceptuales para que el recorrido pueda comprenderse.
 - **Experiencia y cuidado.** Reconocer que la investigación se desarrolla en una vida concreta y que otras personas contribuyeron a hacer posible su continuidad. Las experiencias personales se cuentan con fidelidad y sensibilidad, eligiendo qué compartir.
+- **Tiempo y capacidades como cooperación.** Dedicar tiempo a otra entidad puede significar organizar atención, conocimiento, recursos y acciones alrededor de sus necesidades concretas. Esa secuencia transforma capacidades propias en posibilidades compartidas y permite comprender el cuidado como expresión de una orientación sistémica. Su sentido depende de la situación y de sus consecuencias.
 - **Rigor y revisión.** Separar los hechos, los ejemplos, los modelos, las hipótesis, las implementaciones y los resultados efectivamente verificados. Una idea prometedora es una invitación a investigar, no una garantía demostrada.
 
 ## Criterio para la web y las demás expresiones
