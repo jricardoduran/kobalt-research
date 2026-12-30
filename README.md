@@ -1,5 +1,10 @@
 # Kobalt Research
 
+## Faro transversal — nuestra voz y el camino recorrido
+
+[Leer el faro de identidad y comunicación](FARO_IDENTIDAD_Y_COMUNICACION.md). Esta investigación expresa una perspectiva personal y un camino de preguntas, experiencias, cuidado y aprendizaje. Al comunicarla, cuidamos la coherencia del recorrido, a quien recibe y la distinción entre ideas, hipótesis y evidencia.
+
+
 **An independent, interdisciplinary research programme on understanding, rationality, alignment, cooperation, and the architecture of distributed systems.**
 
 *Understanding reality. Evaluating what matters. Expanding what is possible.*
